@@ -8,11 +8,16 @@ results were produced.
 
 ## Artifacts
 
+- `results/frontier/accuracy-bubbles.svg`: p95 latency versus RSS; bubble area
+  proportional to accuracy, horizontal 95% latency intervals.
+
 - `results/frontier/frontier.json`: full precision, confidence intervals, method,
   limitations, and SHA-256 hashes/byte counts of local source artifacts.
 - `results/frontier/frontier.csv`: four numeric operating-point summaries.
-- `results/frontier/frontier.html`: standalone static SVG projections and table;
-  open locally, no server or external assets needed.
+- `results/frontier/accuracy-latency.svg`: accuracy versus p95 latency.
+- `results/frontier/memory-latency.svg`: sampled RSS versus p95 latency.
+
+Graphs render directly in the README on GitHub; no HTML viewer needed.
 
 All four points are nondominated on the measured point estimates. Lower latency
 and RSS trade against higher accuracy. This does not establish statistical
@@ -55,7 +60,6 @@ The output directory must be fresh. The host only creates it and launches SRT;
 reading, validation, aggregation, bootstrap, and rendering happen inside SRT.
 No candidate code or model inference is executed.
 
-The original archives stay local. Publish only `frontier.json`, `frontier.csv`,
-and `frontier.html`; launcher-generated `sandbox.json` contains local paths.
+The original archives stay local. Publish only the numeric JSON/CSV and standalone SVG graphs; launcher-generated `sandbox.json` contains local paths.
 `scripts/frontier.py` is the separate exporter implemented for a prospective
 three-pass/concurrency-3 protocol; it is not the source of this published result.

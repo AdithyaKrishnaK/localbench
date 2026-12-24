@@ -7,7 +7,7 @@ from unittest.mock import patch
 
 from localbench.evals.grading import require_sandbox
 from scripts.frontier import (LABELS, export, mark_frontier, new_point, percentile,
-                              reference_point, render_html, summarize_clusters)
+                              reference_point, render_svg, summarize_clusters)
 
 
 class FrontierTests(unittest.TestCase):
@@ -133,16 +133,18 @@ class FrontierTests(unittest.TestCase):
                 with self.assertRaises(FileExistsError):
                     export(args)
 
-    def test_html_is_selfcontained_escaped_and_numeric(self):
+    def test_svg_is_selfcontained_escaped_and_numeric(self):
         p=dict(label='<script>bad</script>', passes=1, concurrency=1, correct=20, attempts=40,
                accuracy_pct=50.,accuracy_low_pct=40.,accuracy_high_pct=60.,
                task_inference_p50_seconds=2.,task_inference_p95_seconds=4.,
                task_inference_p95_low_seconds=3.,task_inference_p95_high_seconds=5.,
                peak_tree_rss_GB=10.,empirical_frontier=True)
-        html=render_html([p])
+        html=render_svg([p])
         self.assertIn('&lt;script&gt;bad&lt;/script&gt;',html)
         self.assertNotIn('<script>',html)
-        self.assertNotIn('http',html)
+        self.assertNotIn('href=',html)
+        import xml.etree.ElementTree as ET
+        ET.fromstring(html)
         self.assertIn('<svg',html)
         self.assertIn('point-estimate',html)
 

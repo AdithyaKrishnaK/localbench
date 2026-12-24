@@ -164,43 +164,39 @@ def new_point(path, key, label, passes, concurrency, suite, digest):
     return dict(point, **summarize_clusters([groups[t['id']] for t in suite]))
 
 
-def render_html(points):
-    """Static SVG + semantic table; fixed labels, sanitized numbers, no external assets."""
+def render_svg(points, memory=False):
+    """Standalone GitHub-renderable graph; inline legend, no external resources."""
     guarded()
     from html import escape
     colors = ['#355c9b', '#80521b', '#416747', '#754a82']
-    def chart(memory=False):
-        w, h = 540, 360
-        left, right, top, bottom = 72, 25, 25, 65
-        xmax = max(p['task_inference_p95_high_seconds'] for p in points) * 1.15
-        ymax = max(p['peak_tree_rss_GB'] for p in points) * 1.2 if memory else 100
-        sx = lambda v: left + v / xmax * (w-left-right)
-        sy = lambda v: h-bottom-v/ymax*(h-top-bottom)
-        title = 'RAM and tail latency' if memory else 'Accuracy and tail latency'
-        out = [f'<svg role="img" aria-label="{title}; point numbers match the table" viewBox="0 0 {w} {h}"><title>{title}</title>']
-        for i in range(5):
-            v = i*ymax/4; y=sy(v)
-            out.append(f'<path d="M{left},{y:.2f} H{w-right}" stroke="#d8dde2"/><text x="{left-9}" y="{y+4:.2f}" text-anchor="end">{v:.1f}</text>')
-            v=i*xmax/4; x=sx(v)
-            out.append(f'<text x="{x:.2f}" y="{h-bottom+24}" text-anchor="middle">{v:.0f}</text>')
-        out.append(f'<path d="M{left},{top} V{h-bottom} H{w-right}" stroke="#334" fill="none"/><text x="{w/2}" y="{h-12}" text-anchor="middle">Task inference p95 (s) ↓</text>')
-        ylabel='Peak sampled tree RSS (GB) ↓' if memory else 'Accuracy (%) ↑'
-        out.append(f'<text transform="translate(18,{h/2}) rotate(-90)" text-anchor="middle">{ylabel}</text>')
-        for i,p in enumerate(points):
-            x=sx(p['task_inference_p95_seconds']); y=sy(p['peak_tree_rss_GB'] if memory else p['accuracy_pct']); color=colors[i]
-            out.append(f'<path d="M{sx(p["task_inference_p95_low_seconds"]):.2f},{y:.2f} H{sx(p["task_inference_p95_high_seconds"]):.2f}" stroke="{color}" stroke-width="2"/>')
-            if not memory:
-                out.append(f'<path d="M{x:.2f},{sy(p["accuracy_low_pct"]):.2f} V{sy(p["accuracy_high_pct"]):.2f}" stroke="{color}" stroke-width="2"/>')
-            shape = f'<circle cx="{x:.2f}" cy="{y:.2f}" r="7" fill="{color}"/>' if p['empirical_frontier'] else f'<rect x="{x-6:.2f}" y="{y-6:.2f}" width="12" height="12" fill="white" stroke="{color}" stroke-width="2"/>'
-            out.append(shape + f'<text x="{x+10:.2f}" y="{y-10:.2f}" font-weight="700">{i+1}</text>')
-        return ''.join(out)+'</svg>'
-    rows=[]
+    w, h = 540, 360
+    left, right, top, bottom = 72, 25, 40, 65
+    xmax = max(p['task_inference_p95_high_seconds'] for p in points) * 1.15
+    ymax = max(p['peak_tree_rss_GB'] for p in points) * 1.2 if memory else 100
+    sx = lambda v: left + v / xmax * (w-left-right)
+    sy = lambda v: h-bottom-v/ymax*(h-top-bottom)
+    title = 'RAM and tail latency' if memory else 'Accuracy and tail latency'
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{title}; point-estimate frontier with 95% task-bootstrap intervals" viewBox="0 0 {w} {h+74}" font-family="Arial, sans-serif" font-size="13" fill="#18212c"><title>{title}</title><rect width="{w}" height="{h+74}" fill="white"/><text x="{left}" y="23" font-size="18" font-weight="700">{title}</text>']
+    for i in range(5):
+        v = i*ymax/4; y=sy(v)
+        out.append(f'<path d="M{left},{y:.2f} H{w-right}" stroke="#d8dde2"/><text x="{left-9}" y="{y+4:.2f}" text-anchor="end">{v:.1f}</text>')
+        v=i*xmax/4; x=sx(v)
+        out.append(f'<text x="{x:.2f}" y="{h-bottom+24}" text-anchor="middle">{v:.0f}</text>')
+    out.append(f'<path d="M{left},{top} V{h-bottom} H{w-right}" stroke="#334" fill="none"/><text x="{w/2}" y="{h-12}" text-anchor="middle">Task inference p95 (s) ↓</text>')
+    ylabel='Peak sampled tree RSS (GB) ↓' if memory else 'Accuracy (%) ↑'
+    out.append(f'<text transform="translate(18,{h/2}) rotate(-90)" text-anchor="middle">{ylabel}</text>')
     for i,p in enumerate(points):
-        rows.append('<tr>'+''.join('<td>'+escape(str(v))+'</td>' for v in [i+1,p['label'],f'{p["passes"]} / {p["concurrency"]}',f'{p["correct"]}/{p["attempts"]}',f'{p["accuracy_pct"]:.1f} [{p["accuracy_low_pct"]:.1f}, {p["accuracy_high_pct"]:.1f}]',f'{p["task_inference_p50_seconds"]:.2f}',f'{p["task_inference_p95_seconds"]:.2f} [{p["task_inference_p95_low_seconds"]:.2f}, {p["task_inference_p95_high_seconds"]:.2f}]',f'{p["peak_tree_rss_GB"]:.3f}','Frontier' if p['empirical_frontier'] else 'Dominated'])+'</tr>')
-    names=', '.join(p['label'] for p in points if p['empirical_frontier'])
-    headers=['#','Operating point','Passes / c','Correct','Accuracy % [95%]','p50 (s)','p95 (s) [95%]','RSS (GB)','Point-estimate status']
-    return '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Latency · RAM · accuracy frontier</title><style>body{font:17px/1.55 system-ui,sans-serif;color:#18212c;background:#fff;margin:38px auto;padding:0 28px;max-width:1240px}h1{font-size:32px;margin-bottom:8px}h2{font-size:22px}.lede{max-width:85ch}.plots{display:grid;grid-template-columns:1fr 1fr;gap:25px}svg{width:100%;font:13px system-ui}table{border-collapse:collapse;font-size:14px;width:100%}th,td{padding:10px 8px;text-align:left;border-bottom:1px solid #d8dde2}th{background:#f2f4f6}.table{overflow-x:auto}li{margin:10px 0}footer{border-top:1px solid #d8dde2;margin-top:28px;padding-top:16px;color:#45515f}@media print{body{margin:0}.plots{break-inside:avoid}}</style><main><h1>Latency · RAM · accuracy</h1><p class="lede"><strong>Empirical frontier: '+escape(names)+'.</strong> Descriptive operating-point comparison, not statistical dominance or a controlled model ranking.</p><div class="plots"><section><h2>Accuracy vs tail latency</h2>'+chart()+'</section><section><h2>RAM vs tail latency</h2>'+chart(True)+'</section></div><p>Filled circles = 3-axis point-estimate frontier; open squares = dominated. Numbers identify rows. Whiskers = task-cluster 95% intervals; RSS has no interval. Projections alone do not determine 3D dominance.</p><div class="table"><table><thead><tr>'+''.join('<th scope="col">'+escape(x)+'</th>' for x in headers)+'</tr></thead><tbody>'+''.join(rows)+'</tbody></table></div><h2>Read before interpreting</h2><ul>'+''.join('<li>'+escape(x)+'</li>' for x in CAVEATS)+'</ul><footer>10,000 task-cluster resamples · seed 128 · 40 tasks per pass · nearest-rank p95 · self-contained static SVG, no external resources. Artifact hashes and full numeric precision are in frontier.json.</footer></main></html>'
-
+        x=sx(p['task_inference_p95_seconds']); y=sy(p['peak_tree_rss_GB'] if memory else p['accuracy_pct']); color=colors[i]
+        out.append(f'<path d="M{sx(p["task_inference_p95_low_seconds"]):.2f},{y:.2f} H{sx(p["task_inference_p95_high_seconds"]):.2f}" stroke="{color}" stroke-width="2"/>')
+        if not memory:
+            out.append(f'<path d="M{x:.2f},{sy(p["accuracy_low_pct"]):.2f} V{sy(p["accuracy_high_pct"]):.2f}" stroke="{color}" stroke-width="2"/>')
+        shape = f'<circle cx="{x:.2f}" cy="{y:.2f}" r="7" fill="{color}"/>' if p['empirical_frontier'] else f'<rect x="{x-6:.2f}" y="{y-6:.2f}" width="12" height="12" fill="white" stroke="{color}" stroke-width="2"/>'
+        out.append(shape + f'<text x="{x+10:.2f}" y="{y-10:.2f}" font-weight="700">{i+1}</text>')
+    for i,p in enumerate(points):
+        x=left+(i%2)*235; y=h+20+(i//2)*22
+        out.append(f'<circle cx="{x}" cy="{y-4}" r="4" fill="{colors[i]}"/><text x="{x+10}" y="{y}">{i+1} {escape(p["label"])}</text>')
+    out.append(f'<text x="{left}" y="{h+66}" font-size="11">95% task-bootstrap intervals; RSS sampled, no CI.</text>')
+    return ''.join(out)+'</svg>'
 
 def export(args):
     guarded()
@@ -224,8 +220,9 @@ def export(args):
     with (out/'frontier.json').open('x') as f:json.dump(result,f,indent=2,allow_nan=False);f.write('\n')
     with (out/'frontier.csv').open('x',newline='') as f:
         writer=csv.DictWriter(f,fieldnames=list(points[0]));writer.writeheader();writer.writerows(points)
-    with (out/'frontier.html').open('x') as f:f.write(render_html(points))
-    print('Wrote frontier.json, frontier.csv, frontier.html')
+    for memory,name in [(False,'accuracy-latency.svg'),(True,'memory-latency.svg')]:
+        with (out/name).open('x') as f:f.write(render_svg(points,memory))
+    print('Wrote frontier.json, frontier.csv, accuracy-latency.svg, memory-latency.svg')
 
 
 def main():
@@ -243,6 +240,39 @@ def main():
         from localbench.runtime import sandbox_run
         output=Path(args.output).resolve();output.mkdir(parents=True,exist_ok=False)
         sandbox_run('scripts.frontier',sys.argv[1:],output)
+
+
+
+
+def render_bubble_svg(points):
+    """Seaborn-style cost/quality plot; circle area, not radius, encodes accuracy."""
+    guarded()
+    import math
+    from html import escape
+    colors=['#4878a8','#d18d47','#59a07a','#a071b3']
+    width,height=880,610
+    left,right,top,bottom=85,35,85,420
+    xmax=math.ceil(max(p['task_inference_p95_high_seconds'] for p in points)*1.08/50)*50
+    ymax=math.ceil(max(p['peak_tree_rss_GB'] for p in points)*1.15/5)*5
+    sx=lambda x:left+x/xmax*(width-left-right)
+    sy=lambda y:bottom-y/ymax*(bottom-top)
+    radius=lambda accuracy:3*math.sqrt(accuracy)
+    out=[f'<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 {width} {height}" font-family="Arial, sans-serif" font-size="14" fill="#243246"><title>Latency versus memory; bubble area proportional to accuracy</title><rect width="100%" height="100%" fill="white"/><text x="{left}" y="30" font-size="23" font-weight="700">Latency vs memory</text><text x="{left}" y="55" fill="#546477">Lower-left = lower cost · Larger bubble = higher accuracy</text><rect x="{left}" y="{top}" width="{width-left-right}" height="{bottom-top}" fill="#edf0f5"/>']
+    for i in range(6):
+        x=i*xmax/5;y=i*ymax/5
+        out.append(f'<path d="M{sx(x):.2f},{top} V{bottom}" stroke="white" stroke-width="2"/><text x="{sx(x):.2f}" y="{bottom+25}" text-anchor="middle">{x:.0f}</text>')
+        out.append(f'<path d="M{left},{sy(y):.2f} H{width-right}" stroke="white" stroke-width="2"/><text x="{left-14}" y="{sy(y)+5:.2f}" text-anchor="end">{y:.0f}</text>')
+    out.append(f'<text x="{(left+width-right)/2}" y="{bottom+54}" text-anchor="middle">Task p95 latency (seconds) ↓</text><text transform="translate(25,{(top+bottom)/2}) rotate(-90)" text-anchor="middle">Peak sampled process-tree RSS (GB) ↓</text>')
+    for i,p in enumerate(points):
+        x=sx(p['task_inference_p95_seconds']);y=sy(p['peak_tree_rss_GB']);r=radius(p['accuracy_pct']);color=colors[i]
+        lo=sx(p['task_inference_p95_low_seconds']);hi=sx(p['task_inference_p95_high_seconds'])
+        out.append(f'<path d="M{lo:.2f},{y:.2f} H{hi:.2f} M{lo:.2f},{y-5:.2f} V{y+5:.2f} M{hi:.2f},{y-5:.2f} V{y+5:.2f}" stroke="{color}" stroke-width="2" opacity=".7"/>')
+        out.append(f'<circle cx="{x:.2f}" cy="{y:.2f}" r="{r:.3f}" fill="{color}" fill-opacity=".85" stroke="white" stroke-width="2"/><text x="{x+r+10:.2f}" y="{y-12:.2f}" font-weight="700">{escape(p["label"])}</text><text x="{x+r+10:.2f}" y="{y+9:.2f}" fill="#546477">{p["accuracy_pct"]:.1f}% correct</text>')
+    out.append('<text x="85" y="525" font-weight="700">Bubble area = accuracy</text>')
+    for x,accuracy in [(340,25),(490,60),(640,90)]:
+        out.append(f'<circle cx="{x}" cy="525" r="{radius(accuracy):.3f}" fill="#8291a6" fill-opacity=".7" stroke="white" stroke-width="2"/><text x="{x}" y="574" text-anchor="middle">{accuracy}%</text>')
+    out.append('<text x="85" y="603" font-size="12" fill="#546477">40 tasks · one pass · concurrency 1 · Whiskers: 95% task-bootstrap latency CI · Descriptive, mixed-power results</text></svg>')
+    return ''.join(out)
 
 
 if __name__ == '__main__':

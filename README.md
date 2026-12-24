@@ -20,7 +20,7 @@ private traces, or credentials.
 | `scripts/` | Setup, pinned Glimmer download, tests, smoke test, and result analysis |
 | `tests/` | Model-free unit and integration fixtures |
 | `results/` | Sanitized numeric summaries and source hashes |
-| `results/frontier/` | Four-model accuracy/latency/RSS comparison: JSON, CSV, HTML |
+| `results/frontier/` | Four-model accuracy/latency/RSS comparison: JSON, CSV, SVG graphs |
 | `docs/` | Architecture, detailed experiments, setup, methodology, and reviews |
 
 Inference does not import answers or graders. Task generation, grading, agent
@@ -64,9 +64,24 @@ is in [`results/frontier/frontier.csv`](results/frontier/frontier.csv).
 
 ### Latency–memory–accuracy frontier
 
-Open [`results/frontier/frontier.html`](results/frontier/frontier.html) locally
-for two static projections and confidence intervals. GitHub shows HTML source;
-no server or external assets are needed to view the downloaded file.
+![Latency versus RAM: bubble area proportional to accuracy](results/frontier/accuracy-bubbles.svg)
+
+**X:** p95 latency. **Y:** sampled process-tree RSS. **Bubble area:** accuracy.
+Lower-left means lower latency and memory; larger bubbles mean higher accuracy.
+Horizontal whiskers show 95% task-bootstrap latency intervals.
+
+<details>
+<summary>Additional projections and accuracy confidence intervals</summary>
+
+
+![Accuracy versus task p95 latency, with 95% confidence intervals](results/frontier/accuracy-latency.svg)
+
+![Sampled process-tree RSS versus task p95 latency](results/frontier/memory-latency.svg)
+
+Graphs show two projections of the three-axis comparison. Whiskers are 95%
+task-bootstrap intervals; RSS has no confidence interval.
+
+</details>
 
 Using **higher accuracy, lower p95 latency, and lower RSS**, all four measured
 points are nondominated:
@@ -201,6 +216,6 @@ access real infrastructure. Optional telemetry exports numeric measurements
 only; prompts, responses, and traces remain local.
 
 Do not commit checkpoints, environments, credentials, private model paths, or
-sandbox policy files. Only `frontier.json`, `frontier.csv`, and `frontier.html`
+sandbox policy files. Only the numeric summaries and standalone SVG graphs
 are publication artifacts, not the whole local output directory.
 See [third-party notices](THIRD_PARTY.md) and source hashes in the numeric exports.

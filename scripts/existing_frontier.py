@@ -48,5 +48,7 @@ summary=dict(schema_version=1,fixture_sha256=digest,bootstrap=dict(samples=10000
 (out/'frontier.json').write_text(json.dumps(summary,indent=2,allow_nan=False)+'\n')
 with (out/'frontier.csv').open('x',newline='') as stream:
  writer=csv.DictWriter(stream,fieldnames=list(points[0]),lineterminator='\n');writer.writeheader();writer.writerows(points)
-(out/'frontier.html').write_text(f.render_html(points))
+for memory,name in [(False,'accuracy-latency.svg'),(True,'memory-latency.svg')]:
+ (out/name).write_text(f.render_svg(points,memory))
+(out/'accuracy-bubbles.svg').write_text(f.render_bubble_svg(points))
 print(json.dumps(points,indent=2))
