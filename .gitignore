@@ -1,0 +1,33 @@
+# This directory also contains the original local experiment archive.
+# Track only the portable project; never add raw scratch artifacts by default.
+/*
+!/.gitignore
+!/README.md
+!/pyproject.toml
+!/src/
+!/tests/
+!/scripts/
+!/configs/
+!/docs/
+!/results/
+!/.github/
+!/THIRD_PARTY.md
+
+# Never version environments, downloaded models, caches or raw traces.
+**/__pycache__/
+**/*.py[cod]
+**/*.egg-info/
+**/.venv/
+**/.muse/
+**/.DS_Store
+**/*.safetensors
+**/*.pte
+**/*.ptn
+**/*.gguf
+**/*.bin
+**/*.part
+**/*.log
+**/.env
+**/.env.*
+**/*-system.jsonl
+**/*.out

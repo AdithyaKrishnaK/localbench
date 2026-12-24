@@ -1,0 +1,151 @@
+{
+  "artifacts": [
+    {
+      "artifact": "full-v2-stats.json",
+      "bytes": 28730,
+      "sha256": "beea2d3174cac7b8a6c818efb5177546b03e96b5e187a94ed6a75bbe5ec570f9"
+    },
+    {
+      "artifact": "hard/v2-score-stats.json",
+      "bytes": 11377,
+      "sha256": "b5547f395039132ed14191f8a8d983ec3703b0d0ffb5a0a2ac2290bba95ee695"
+    },
+    {
+      "artifact": "hard/off-score-stats.json",
+      "bytes": 10905,
+      "sha256": "02b50d770623235fd46d9df5afab6d776d7769f616322c929058952ea2317ae0"
+    },
+    {
+      "artifact": "hard/on-score-stats.json",
+      "bytes": 10887,
+      "sha256": "f0e5bb51821f26bff5eee811195c278fb0e5ed68dd9383939b89c705b9b8eccf"
+    },
+    {
+      "artifact": "hard/dflash-comparison.json",
+      "bytes": 3595,
+      "sha256": "b9797d369606376f6333d3f67e9dc8861e5fbc8d9c335043fa0f1676aca6a829"
+    },
+    {
+      "artifact": "hard/concurrency-off-1.wall.json",
+      "bytes": 49,
+      "sha256": "c2617b29651613ff45595a82d88345e535c9ce377145d2ccf64d7473ee3f2b2c"
+    },
+    {
+      "artifact": "hard/concurrency-off-1.out.graded",
+      "bytes": 3899,
+      "sha256": "24b63179bce99b585927a06c896f73d701d65a3054054d02e3c0e2887df9cdfb"
+    },
+    {
+      "artifact": "hard/concurrency-off-1-system.jsonl",
+      "bytes": 132552,
+      "sha256": "dc822fe679e53a3cd9333196eec6587d5923266e9f57c7c57a4e256cf4053721"
+    },
+    {
+      "artifact": "hard/concurrency-off-2.wall.json",
+      "bytes": 49,
+      "sha256": "f320c385672cb1b4e7cd97ba6e7685d7e2df814b1dcb7edf6f551e94ddb69037"
+    },
+    {
+      "artifact": "hard/concurrency-off-2.out.graded",
+      "bytes": 3908,
+      "sha256": "baec901e0650978340bd9068065458bad77648f533b4a11d09eadad95eca746c"
+    },
+    {
+      "artifact": "hard/concurrency-off-2-system.jsonl",
+      "bytes": 91622,
+      "sha256": "2c6ac87e34cf3973a07b25954675a658af9da3821f248a10b4788656f748dceb"
+    },
+    {
+      "artifact": "hard/concurrency-off-3.wall.json",
+      "bytes": 49,
+      "sha256": "2572a7f7654532ef133a08635960407de2b32953bed46d7c483227d0869c5e68"
+    },
+    {
+      "artifact": "hard/concurrency-off-3.out.graded",
+      "bytes": 3895,
+      "sha256": "73f01dc290915e5ae31544b397eaa4e4f910e2b03d2d77cbac7ed03aabe65978"
+    },
+    {
+      "artifact": "hard/concurrency-off-3-system.jsonl",
+      "bytes": 74096,
+      "sha256": "734f62087d97da06fb5e2a67d70c20ac616800516da9ee77b80c01c0ffcbc75f"
+    },
+    {
+      "artifact": "hard/concurrency-off-4.wall.json",
+      "bytes": 49,
+      "sha256": "be1c40aefb3cfb6eb4aa3f9cf4d5f8f192fe1920f9b638ed6d772f938704756b"
+    },
+    {
+      "artifact": "hard/concurrency-off-4.out.graded",
+      "bytes": 3823,
+      "sha256": "79638ffb2f8c190ab8da62b5b7be0ee9e2915b7da4423a8b437928231ffd2053"
+    },
+    {
+      "artifact": "hard/concurrency-off-4-system.jsonl",
+      "bytes": 74081,
+      "sha256": "01ddc4c23ea26a5396141c46f1ef6d5dfc68b2c764ee1651d5ecd9af77fae35b"
+    },
+    {
+      "artifact": "hard/concurrency-on-1.wall.json",
+      "bytes": 49,
+      "sha256": "f8f44e9ef6bf2ea121026f125ca41c4a15e35143e09473a9ab89155fc1972123"
+    },
+    {
+      "artifact": "hard/concurrency-on-1.out.graded",
+      "bytes": 3949,
+      "sha256": "0592b9b1e42e782e2746b81545873a4bc42af3d5c4b7a752c2640b20998f40ca"
+    },
+    {
+      "artifact": "hard/concurrency-on-1-system.jsonl",
+      "bytes": 75077,
+      "sha256": "a34df1d40d8c29c0ef7fe8c134954672650e547a27b60c04f91876ca53991a73"
+    },
+    {
+      "artifact": "hard/concurrency-on-2.wall.json",
+      "bytes": 49,
+      "sha256": "7a0ddea4f01b76e3441f450e034df1640e0f5a330c883a6d16fa02a87555dacb"
+    },
+    {
+      "artifact": "hard/concurrency-on-2.out.graded",
+      "bytes": 3905,
+      "sha256": "6a94922926af68b1d8d8f5ee7f7c550baf8ef21b8b7c134a3b14b284b7e44a50"
+    },
+    {
+      "artifact": "hard/concurrency-on-2-system.jsonl",
+      "bytes": 59735,
+      "sha256": "3de13357bb7ed4aa94860ea7a46a30816b6235e93961283c4d4c12b725028922"
+    },
+    {
+      "artifact": "hard/concurrency-on-3.wall.json",
+      "bytes": 49,
+      "sha256": "df168fee86bb22ee5a4a2a60e9eda14e3d61559465e041e481dd91bf6203ac0b"
+    },
+    {
+      "artifact": "hard/concurrency-on-3.out.graded",
+      "bytes": 3850,
+      "sha256": "1f045862b7e378d000e3ce231e34760b4a949c8d39d16c29489d0cd64ddfe347"
+    },
+    {
+      "artifact": "hard/concurrency-on-3-system.jsonl",
+      "bytes": 72691,
+      "sha256": "85e1c7a051fde28ad23df98fe6c601d814a880a18c668487dde3227dd250f484"
+    },
+    {
+      "artifact": "hard/concurrency-on-4.wall.json",
+      "bytes": 49,
+      "sha256": "bd564f9d1b74fb4b02028a40af0f202fa523e7ae4f19ad88b261d9a44cb73e33"
+    },
+    {
+      "artifact": "hard/concurrency-on-4.out.graded",
+      "bytes": 3881,
+      "sha256": "c7a29a52dc5dd3c31fd872ea7e8554d313e68a705afee92507318ef0e4a5860f"
+    },
+    {
+      "artifact": "hard/concurrency-on-4-system.jsonl",
+      "bytes": 65386,
+      "sha256": "697359cfeb27fe51ae6f9aaf64918986d57ef130a6ab567831a853de8ee0058b"
+    }
+  ],
+  "policy": "Allowlisted numeric evidence only; no prompts, answers, traces, absolute paths or tracking endpoints. Hashes refer to local historical inputs, not included files.",
+  "schema_version": 1
+}

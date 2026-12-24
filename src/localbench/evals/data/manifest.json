@@ -1,0 +1,126 @@
+{
+  "levels": {
+    "level01": {
+      "sha256": "3787f356a72139fee9a1cf6b2cf4369352a7689966bea600440b6b0be5f1a8e4"
+    },
+    "level02": {
+      "sha256": "e16b1a02e2908f3ec5fe6137b1c2c09ce2a8dd6b20099d33a6b268158506d27a"
+    }
+  },
+  "legacy": {
+    "full-tasks.jsonl": {
+      "sha256": "7ac486fb51eabea1b4372ea6dd6647be31842787affd002895e10265cc5fd145"
+    },
+    "full_eval.py": {
+      "sha256": "9267baf09b5a4b8ddfef95fecdc9d19e730bc00536b8641d26c39bc1fe7ede65"
+    },
+    "hard/suite.jsonl": {
+      "sha256": "e16b1a02e2908f3ec5fe6137b1c2c09ce2a8dd6b20099d33a6b268158506d27a"
+    },
+    "hard/build.py": {
+      "sha256": "f3c0799775c79b0cbb129e4b08c51fce7533927e077377ee13b18b6ab8500f27"
+    },
+    "hard/core.py": {
+      "sha256": "26793158aa3346874a17b2337fbc4f30a194cae1ceafc20b36d4c21300b4d963"
+    },
+    "hard/judge.py": {
+      "sha256": "ba41764c945bc134521f222c5cf4007e0b08bdbd141cae78957a6ce18e087537"
+    },
+    "slots.py": {
+      "sha256": "f27d63dc1ee1c73c559d4b1e532b7682f626e12e953e4a5d7ee331c27ab1f5c1"
+    },
+    "pipeline.py": {
+      "sha256": "6174c314e432fd0b466d8de6ede27d01014e84968a01c6c3f71550da6a64bec8"
+    },
+    "bounded.py": {
+      "sha256": "17fe6bcbc0bc94831f75651c3fa939a80841fb81196f1e8b302f703e41fed3da"
+    },
+    "packed.py": {
+      "sha256": "85d77e70b8fcab65b6ff45962eeaf2f3e4af2039cdacc72c5ca7295004584fcd"
+    },
+    "hard/aime.json": {
+      "sha256": "2e90f58c8ba30cb5e89aab49b811733bf2d195524337a5473f94edf422b7ddd8"
+    },
+    "mmlu.json": {
+      "sha256": "b1732f876f997b1ec3e1f62471ee95670bdfee9efb009b302479e6d3951f6f9a"
+    },
+    "3600.json": {
+      "sha256": "f8e6d949b10d3de52e655cba889b85d1b5c299b8282dae856a02b2472955a3e3"
+    },
+    "8900.json": {
+      "sha256": "9b973854cb73d4d0ad1c383d51c04b21a8f3e8886f8934f54efa99810ccca36e"
+    },
+    "logical_deduction_five_objects.json": {
+      "sha256": "d2df31394b903b7f0e085d42a69572a092987856eac076799017d70ef266fa8f"
+    },
+    "boolean_expressions.json": {
+      "sha256": "ea6c754ec005e2d3f2d085d349a740f593b5764f32ea4638ffed4cfc0061b12a"
+    },
+    "temporal_sequences.json": {
+      "sha256": "92a1189faaa84aacc4c405aaa13f13f48c2992eb884772eedb622505252baef5"
+    },
+    "math.json": {
+      "sha256": "86db9ab8328a6ea386f37873a17330feb29249fb26faa73bc070b0766a0bdd78"
+    },
+    "code.jsonl": {
+      "sha256": "8368b81047dc5014e4caf5a2f97604eff7644e0ecd7415e3ceeb184bbc2e0c96"
+    },
+    "tasks.py": {
+      "sha256": "fcd2aaee8d3670f5da13c1d325d0e16941a4e00f1bedd81af886d202a72e8879"
+    }
+  },
+  "notes": [
+    "Level01 retains existing full suite prompts and grader semantics; code category is literal prediction, not candidate execution.",
+    "Level02 exact frozen suite: 40 score and 12 disjoint calibration tasks. AIME excerpts retain source URLs; complete downloaded AIME source deliberately excluded. Review upstream dataset/content terms before redistribution.",
+    "Original local experimental scripts adapted without importing legacy paths. No model weights included.",
+    "Source identifiers/URLs are provenance, not a license grant. Review upstream rights before redistribution; full downloaded datasets intentionally omitted."
+  ],
+  "sources": [
+    {
+      "level": "level01",
+      "groups": [
+        "knowledge"
+      ],
+      "dataset": "TIGER-Lab/MMLU-Pro",
+      "url": "https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro",
+      "selection": "mmlu row12; 3600 and 8900 row0"
+    },
+    {
+      "level": "level01",
+      "groups": [
+        "logic"
+      ],
+      "dataset": "BIG-bench / BBH",
+      "url": "https://github.com/suzgunmirac/BIG-Bench-Hard",
+      "selection": "example12 of each named task"
+    },
+    {
+      "level": "level01",
+      "groups": [
+        "math"
+      ],
+      "dataset": "HuggingFaceH4/aime_2024",
+      "url": "https://huggingface.co/datasets/HuggingFaceH4/aime_2024",
+      "selection": "rows10,12,22"
+    },
+    {
+      "level": "level01",
+      "groups": [
+        "code"
+      ],
+      "dataset": "legacy code.jsonl snapshot",
+      "selection": "rows37,136,277,532",
+      "note": "Origin/license not established by local script; fixture excerpts only, not downloaded corpus."
+    },
+    {
+      "level": "level02",
+      "groups": [
+        "math"
+      ],
+      "dataset": "HuggingFaceH4/aime_2024",
+      "url": "https://huggingface.co/datasets/HuggingFaceH4/aime_2024",
+      "selection": "rows7,12,14,1,17,18; row7 calibration; original problem source URLs retained in task records",
+      "fetch_url": "https://datasets-server.huggingface.co/first-rows?dataset=HuggingFaceH4%2Faime_2024&config=default&split=train"
+    }
+  ]
+}

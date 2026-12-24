@@ -1,0 +1,12 @@
+{
+  "backend": "fermion",
+  "executable": ".venv-fermion/bin/fermion",
+  "model": "${FERMION_MODEL}",
+  "draft": "${FERMION_DRAFT}",
+  "speculative": true,
+  "force_spec": false,
+  "port": 18474,
+  "kv": "auto",
+  "context": "32k",
+  "effort": "medium"
+}

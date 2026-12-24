@@ -1,0 +1,1 @@
+{"backend":"muse","executable":".venv-muse/bin/muse-inference","model":"${LOCALBENCH_DATA}/glimmer.pte","dflash":true,"port":18473}

@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "localbench"
+version = "0.1.0"
+description = "Portable sandboxed local model evaluation and inference profiling"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+localbench = "localbench.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"localbench.evals" = ["data/*.json", "data/*.jsonl"]

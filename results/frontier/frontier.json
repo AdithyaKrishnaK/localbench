@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "fixture_sha256": "e16b1a02e2908f3ec5fe6137b1c2c09ce2a8dd6b20099d33a6b268158506d27a",
+  "bootstrap": {
+    "samples": 10000,
+    "seed": 128,
+    "unit": "task ID",
+    "confidence": 0.95
+  },
+  "latency_basis": "sum request elapsed per whole task/incident, all outcomes",
+  "memory_basis": "sampled process-tree RSS from telemetry only, decimal GB",
+  "pareto": "point estimates: maximize accuracy; minimize p95 latency and RSS",
+  "points": [
+    {
+      "configuration": "inkling_v2",
+      "label": "Inkling Mini Pipeline V2",
+      "passes": 1,
+      "concurrency": 1,
+      "peak_tree_rss_GB": 9.504915456,
+      "accuracy_pct": 60.0,
+      "accuracy_low_pct": 45.0,
+      "accuracy_high_pct": 75.0,
+      "task_inference_p50_seconds": 93.89156858349452,
+      "task_inference_p50_low_seconds": 67.93535137502477,
+      "task_inference_p50_high_seconds": 130.25533302049735,
+      "task_inference_p95_seconds": 242.61162770888768,
+      "task_inference_p95_low_seconds": 160.41081154200947,
+      "task_inference_p95_high_seconds": 325.3958346270956,
+      "tasks": 40,
+      "attempts": 40,
+      "correct": 24,
+      "empirical_frontier": true
+    },
+    {
+      "configuration": "neutrino",
+      "label": "Neutrino-2",
+      "passes": 1,
+      "concurrency": 1,
+      "peak_tree_rss_GB": 5.514674176,
+      "accuracy_pct": 32.5,
+      "accuracy_low_pct": 17.5,
+      "accuracy_high_pct": 47.5,
+      "task_inference_p50_seconds": 17.189122062525712,
+      "task_inference_p50_low_seconds": 15.291770833428018,
+      "task_inference_p50_high_seconds": 19.785848104511388,
+      "task_inference_p95_seconds": 54.555888000060804,
+      "task_inference_p95_low_seconds": 26.057302083005197,
+      "task_inference_p95_high_seconds": 56.65049379190896,
+      "tasks": 40,
+      "attempts": 40,
+      "correct": 13,
+      "empirical_frontier": true
+    },
+    {
+      "configuration": "glimmer_off",
+      "label": "Glimmer \u00b7 DFlash off",
+      "passes": 1,
+      "concurrency": 1,
+      "peak_tree_rss_GB": 14.949466112,
+      "accuracy_pct": 80.0,
+      "accuracy_low_pct": 67.5,
+      "accuracy_high_pct": 92.5,
+      "task_inference_p50_seconds": 44.87585318752099,
+      "task_inference_p50_low_seconds": 37.307332416588906,
+      "task_inference_p50_high_seconds": 73.87509710446466,
+      "task_inference_p95_seconds": 160.510664582951,
+      "task_inference_p95_low_seconds": 113.36281704192515,
+      "task_inference_p95_high_seconds": 177.69338774995413,
+      "tasks": 40,
+      "attempts": 40,
+      "correct": 32,
+      "empirical_frontier": true
+    },
+    {
+      "configuration": "glimmer_on",
+      "label": "Glimmer \u00b7 DFlash on",
+      "passes": 1,
+      "concurrency": 1,
+      "peak_tree_rss_GB": 18.35630592,
+      "accuracy_pct": 87.5,
+      "accuracy_low_pct": 77.5,
+      "accuracy_high_pct": 97.5,
+      "task_inference_p50_seconds": 26.87069304200122,
+      "task_inference_p50_low_seconds": 21.21174537501065,
+      "task_inference_p50_high_seconds": 37.890753854007926,
+      "task_inference_p95_seconds": 71.94392412505113,
+      "task_inference_p95_low_seconds": 65.31543258216698,
+      "task_inference_p95_high_seconds": 84.1995205830317,
+      "tasks": 40,
+      "attempts": 40,
+      "correct": 35,
+      "empirical_frontier": true
+    }
+  ],
+  "provenance": [
+    {
+      "artifact": "inkling_v2:results",
+      "sha256": "dd627d01512fc32d7f0f14a5f732e709775ae5925012a54821d7b7ab43a436ee",
+      "bytes": 557671
+    },
+    {
+      "artifact": "inkling_v2:telemetry",
+      "sha256": "ec7a5459748ecdd273314e7961d63237136dad6cbfdc2dc14510c12a66510956",
+      "bytes": 2549169
+    },
+    {
+      "artifact": "neutrino:results",
+      "sha256": "880ea9ff713c5d244118d8cc4758fde401e864b11171c04b85cc4029e88d77cb",
+      "bytes": 256133
+    },
+    {
+      "artifact": "neutrino:telemetry",
+      "sha256": "e85a0bc7c96e70700866cde0933f5847b1efef2f3d08a820630d7c53da9f06e0",
+      "bytes": 321884
+    },
+    {
+      "artifact": "glimmer_off:results",
+      "sha256": "6592415ac4073ef79e787825ca7c4cbb1f5fc38e7dee85179baab54aa43cd2da",
+      "bytes": 46323
+    },
+    {
+      "artifact": "glimmer_off:telemetry",
+      "sha256": "f6d96490272f41f3fe624f020f097496fd9fbbbaa2e0f5d3fc3fb6aa4c6a550f",
+      "bytes": 1541070
+    },
+    {
+      "artifact": "glimmer_on:results",
+      "sha256": "99d52baece18dc15ff19b29b1e26de9b0099118cc28242e9b11d979cf05efde4",
+      "bytes": 45686
+    },
+    {
+      "artifact": "glimmer_on:telemetry",
+      "sha256": "f4a7d1fb2738300a5f35ff062e4d5f65572b2e723a3756fd4a72ae701b86a613",
+      "bytes": 812101
+    }
+  ],
+  "caveats": [
+    "All four points use completed Level 02 runs: 40 tasks, one pass, concurrency 1. No new Muse runs used.",
+    "Glimmer and Inkling are historical; power conditions differ or are mixed. Neutrino ran on mixed/unknown power and overlapped maintenance CPU tests. Descriptive comparison, not controlled timing evidence.",
+    "Latency sums request elapsed per whole task/incident, excluding grading/startup. All outcomes retained, including wrong, invalid and truncated responses. Backend timer boundaries may differ.",
+    "95% intervals use 10,000 task-ID bootstrap resamples, seed 128. Single pass cannot estimate between-run variability; task-template dependence and contamination remain possible.",
+    "RAM uses only the common telemetry stream: sampled inference process-tree RSS in decimal GB. Not footprint, MLX allocation, unique physical memory or an observed hard maximum. Shared pages can double count; sampling can miss peaks. No RAM CI.",
+    "Pareto status uses point estimates only: minimize p95 latency and RSS, maximize accuracy, with at least one strict advantage. It is not statistical dominance.",
+    "Budgets: 2048 total generated tokens per standalone task, 384 per incident turn, at most 13 turns. Neutrino medium reasoning uses thinking within those totals; not its vendor 30000-token thinking benchmark. Engines, caches, reasoning and sampling implementations differ."
+  ]
+}

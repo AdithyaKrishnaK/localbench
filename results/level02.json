@@ -1,0 +1,98 @@
+{
+  "metadata": {
+    "agent_turn_cap": 13,
+    "agent_turn_token_cap": 384,
+    "bootstrap_samples": 10000,
+    "bootstrap_unit": "paired task",
+    "independent_runs_per_configuration": 1,
+    "passes": 1,
+    "standalone_token_cap": 2048,
+    "tasks": 40,
+    "temperature": 0.3
+  },
+  "paired_accuracy_pp_95": {
+    "off minus v2": [
+      20.0,
+      7.5,
+      32.5
+    ],
+    "on minus off": [
+      7.5,
+      -7.5,
+      22.5
+    ],
+    "on minus v2": [
+      27.5,
+      15.0,
+      42.5
+    ]
+  },
+  "summary": [
+    {
+      "accuracy_hi": 75.0,
+      "accuracy_lo": 45.0,
+      "accuracy_pct": 60.0,
+      "attempts": 40,
+      "calls": 37,
+      "configuration": "v2",
+      "correct": 24,
+      "decode": 13.822396890881315,
+      "decode_hi": 14.331337276947153,
+      "decode_lo": 13.344048949374029,
+      "passes": 1,
+      "seconds": 4417.249340922572,
+      "status_correct": 24,
+      "status_invalid": 1,
+      "status_truncated": 13,
+      "status_turn_limit": 1,
+      "status_wrong": 1,
+      "tokens": 49704,
+      "tool_errors": 9,
+      "unmeasured_turns": 0
+    },
+    {
+      "accuracy_hi": 92.5,
+      "accuracy_lo": 67.5,
+      "accuracy_pct": 80.0,
+      "attempts": 40,
+      "calls": 40,
+      "configuration": "off",
+      "correct": 32,
+      "decode": 13.269619974801385,
+      "decode_hi": 13.676049542026218,
+      "decode_lo": 12.821991355822714,
+      "passes": 1,
+      "seconds": 2672.3979174996493,
+      "status_correct": 32,
+      "status_invalid": 1,
+      "status_truncated": 5,
+      "status_turn_limit": 0,
+      "status_wrong": 2,
+      "tokens": 31683,
+      "tool_errors": 0,
+      "unmeasured_turns": 0
+    },
+    {
+      "accuracy_hi": 97.5,
+      "accuracy_lo": 77.5,
+      "accuracy_pct": 87.5,
+      "attempts": 40,
+      "calls": 40,
+      "configuration": "on",
+      "correct": 35,
+      "decode": 28.688383692840645,
+      "decode_hi": 30.64944223675234,
+      "decode_lo": 26.771216156540536,
+      "passes": 1,
+      "seconds": 1423.0514111624798,
+      "status_correct": 35,
+      "status_invalid": 1,
+      "status_truncated": 4,
+      "status_turn_limit": 0,
+      "status_wrong": 0,
+      "tokens": 31145,
+      "tool_errors": 0,
+      "unmeasured_turns": 0
+    }
+  ]
+}

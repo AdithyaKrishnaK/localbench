@@ -1,0 +1,1 @@
+{"backend":"inkling","python":"python3","offload":"${INKLING_MODEL}/offload","capacity":[48,51,62,64,57,55,128,128,47,55,128,55,51,53,128,59,128,128,36,45,49,49,49,62]}
